@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyWebFramework — Open-Source .NET Libraries for Caching, DI, Health Checks, Logging, Middleware &amp; More</title>
+  <meta name="description" content="SkyWebFramework is a family of 8 open-source, MIT-licensed NuGet libraries for .NET 6–9: EasyCache, EasyConfig, EasyDI, EasyHealth, EasyResult, file logging, ASP.NET Core middleware, and 130+ utilities." />
+  <meta name="keywords" content="SkyWebFramework, .NET libraries, NuGet packages, ASP.NET Core, EasyCache, EasyConfig, EasyDI, EasyHealth, EasyResult, .NET caching, dependency injection, health checks, file logger, middleware, C# utilities" />
+  <meta name="author" content="Surya Pratap Singh" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://skydevlab.github.io/SkyWebFramework.Website/" />
+  <meta name="theme-color" content="#141a4d" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SkyWebFramework" />
+  <meta property="og:title" content="SkyWebFramework — Open-Source .NET Libraries That Cut the Boilerplate" />
+  <meta property="og:description" content="8 live NuGet packages for caching, configuration, dependency injection, health checks, logging, middleware, results and utilities. Free and MIT-licensed for .NET 6–9." />
+  <meta property="og:url" content="https://skydevlab.github.io/SkyWebFramework.Website/" />
+  <meta property="og:image" content="https://skydevlab.github.io/SkyWebFramework.Website/assets/SkyWebFramework.png" />
+  <meta property="og:image:alt" content="SkyWebFramework sky bird logo" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SkyWebFramework — Open-Source .NET Libraries" />
+  <meta name="twitter:description" content="Caching, configuration, DI, health checks, logging, middleware, results and utilities for .NET 6–9. 8 live NuGet packages, MIT licensed." />
+  <meta name="twitter:image" content="https://skydevlab.github.io/SkyWebFramework.Website/assets/SkyWebFramework.png" />
+
+  <link rel="icon" type="image/png" href="assets/SkyWebFramework.png" />
+  <link rel="apple-touch-icon" href="assets/SkyWebFramework.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+
+  <!-- Structured data: Organization + WebSite -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://skydevlab.github.io/SkyWebFramework.Website/#organization",
+        "name": "SkyWebFramework",
+        "url": "https://skydevlab.github.io/SkyWebFramework.Website/",
+        "logo": "https://skydevlab.github.io/SkyWebFramework.Website/assets/SkyWebFramework.png",
+        "founder": { "@type": "Person", "name": "Surya Pratap Singh" },
+        "sameAs": [
+          "https://github.com/SkyDevLab",
+          "https://www.nuget.org/packages?q=SkyWebFramework"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://skydevlab.github.io/SkyWebFramework.Website/#website",
+        "url": "https://skydevlab.github.io/SkyWebFramework.Website/",
+        "name": "SkyWebFramework",
+        "description": "Open-source .NET libraries that cut boilerplate for caching, configuration, dependency injection, health checks, logging, middleware, results and utilities.",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://skydevlab.github.io/SkyWebFramework.Website/#organization" }
+      },
+      {
+        "@type": "ItemList",
+        "name": "SkyWebFramework NuGet packages",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "SkyWebFramework.Caching (EasyCache)", "url": "https://www.nuget.org/packages/SkyWebFramework.Caching" },
+          { "@type": "ListItem", "position": 2, "name": "SkyWebFramework.Configuration (EasyConfig)", "url": "https://www.nuget.org/packages/SkyWebFramework.Configuration" },
+          { "@type": "ListItem", "position": 3, "name": "SkyWebFramework.DependencyInjection (EasyDI)", "url": "https://www.nuget.org/packages/SkyWebFramework.DependencyInjection" },
+          { "@type": "ListItem", "position": 4, "name": "SkyWebFramework.HealthCheck (EasyHealth)", "url": "https://www.nuget.org/packages/SkyWebFramework.HealthCheck" },
+          { "@type": "ListItem", "position": 5, "name": "SkyWebFramework.Logging", "url": "https://www.nuget.org/packages/SkyWebFramework.Logging" },
+          { "@type": "ListItem", "position": 6, "name": "SkyWebFramework.Middleware", "url": "https://www.nuget.org/packages/SkyWebFramework.Middleware" },
+          { "@type": "ListItem", "position": 7, "name": "SkyWebFramework.Results (EasyResult)", "url": "https://www.nuget.org/packages/SkyWebFramework.Results" },
+          { "@type": "ListItem", "position": 8, "name": "SkyWebFramework.Utilities", "url": "https://www.nuget.org/packages/SkyWebFramework.Utilities" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Structured data: SoftwareApplication list -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "SkyWebFramework libraries",
+    "itemListElement": [
+      { "@type": "SoftwareApplication", "position": 1, "name": "SkyWebFramework.Caching", "alternateName": "EasyCache", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, Linux, macOS", "softwareVersion": "1.0.3", "license": "https://opensource.org/licenses/MIT", "description": "High-performance .NET caching with multi-level L1/L2 caching, scoped contexts, GZIP compression, dual serialization, metrics and lock-free GetOrSet.", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "url": "https://www.nuget.org/packages/SkyWebFramework.Caching" },
+      { "@type": "SoftwareApplication", "position": 2, "name": "SkyWebFramework.Configuration", "alternateName": "EasyConfig", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, Linux, macOS", "softwareVersion": "1.0.4", "license": "https://opensource.org/licenses/MIT", "description": "Type-safe .NET configuration with DataAnnotations validation, property-level change tracking, snapshots, history, environment overrides and file or database persistence.", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "url": "https://www.nuget.org/packages/SkyWebFramework.Configuration" },
+      { "@type": "SoftwareApplication", "position": 3, "name": "SkyWebFramework.DependencyInjection", "alternateName": "EasyDI", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, Linux, macOS", "softwareVersion": "1.0.3", "license": "https://opensource.org/licenses/MIT", "description": "Convention and attribute-driven dependency injection for .NET 8 and 9 with assembly scanning, keyed services, modules, decorators and captive dependency diagnostics.", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "url": "https://www.nuget.org/packages/SkyWebFramework.DependencyInjection" },
+      { "@type": "SoftwareApplication", "position": 4, "name": "SkyWebFramework.HealthCheck", "alternateName": "EasyHealth", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, Linux, macOS", "softwareVersion": "1.0.4", "license": "https://opensource.org/licenses/MIT", "description": "ASP.NET Core health checks with a glassmorphism dashboard, database, Redis, memory, disk and network probes, readiness and liveness endpoints, and token protected UI.", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "url": "https://www.nuget.org/packages/SkyWebFramework.HealthCheck" },
+      { "@type": "SoftwareApplication", "position": 5, "name": "SkyWebFramework.Logging", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, Linux, macOS", "softwareVersion": "1.1.1", "license": "https://opensource.org/licenses/MIT", "description": "Async file logger for .NET with smart category filtering, log rotation, GZIP compression, retention policies and structured logging.", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "url": "https://www.nuget.org/packages/SkyWebFramework.Logging" },
+      { "@type": "SoftwareApplication", "position": 6, "name": "SkyWebFramework.Middleware", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, Linux, macOS", "softwareVersion": "1.0.3", "license": "https://opensource.org/licenses/MIT", "description": "ASP.NET Core middleware pack with request deduplication, API key auth, rate limiting, security headers, correlation IDs, exception mapping, response compression and a fluent pipeline builder.", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "url": "https://www.nuget.org/packages/SkyWebFramework.Middleware" },
+      { "@type": "SoftwareApplication", "position": 7, "name": "SkyWebFramework.Results", "alternateName": "EasyResult", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, Linux, macOS", "softwareVersion": "1.0.4", "license": "https://opensource.org/licenses/MIT", "description": "Result pattern library for ASP.NET Core with warnings, result composition, performance tracking, retry with compensation, execution pipelines, business rules and contextual metadata.", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "url": "https://www.nuget.org/packages/SkyWebFramework.Results" },
+      { "@type": "SoftwareApplication", "position": 8, "name": "SkyWebFramework.Utilities", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, Linux, macOS", "softwareVersion": "1.1.4", "license": "https://opensource.org/licenses/MIT", "description": "Zero-dependency .NET utility library with 130+ helpers for strings, dates, security, collections, math, objects, JSON, enums, async and validation.", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "url": "https://www.nuget.org/packages/SkyWebFramework.Utilities" }
+    ]
+  }
+  </script>
+
+  <!-- Structured data: FAQ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is SkyWebFramework?",
+        "acceptedAnswer": { "@type": "Answer", "text": "SkyWebFramework is a collection of 8 open-source, MIT-licensed NuGet libraries for .NET developers. The packages cover caching (EasyCache), configuration (EasyConfig), dependency injection (EasyDI), health checks (EasyHealth), results (EasyResult), file logging, ASP.NET Core middleware and 130+ utilities. Each package works on its own or together." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is SkyWebFramework free to use?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every SkyWebFramework package is free and released under the MIT License. You can use it in personal, commercial and open-source projects." }
+      },
+      {
+        "@type": "Question",
+        "name": "Which .NET versions does SkyWebFramework support?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Support depends on the package. SkyWebFramework.Utilities supports .NET 6, 7, 8 and 9. Caching and Configuration support .NET 6 and 8. Logging supports .NET 6, 7 and 8. DependencyInjection, HealthCheck and Middleware support .NET 8 and 9. Results targets .NET 8." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I install a SkyWebFramework package?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Run dotnet add package followed by the package ID, for example: dotnet add package SkyWebFramework.Caching. You can also use Install-Package in the Visual Studio Package Manager Console or search SkyWebFramework on nuget.org." }
+      },
+      {
+        "@type": "Question",
+        "name": "What is EasyCache?",
+        "acceptedAnswer": { "@type": "Answer", "text": "EasyCache is the product name of the SkyWebFramework.Caching package. It gives one IEasyCache interface for memory, distributed and multi-level L1/L2 caching, with scoped key partitions, GZIP compression, hit and miss metrics, and an atomic GetOrSet pattern." }
+      },
+      {
+        "@type": "Question",
+        "name": "What is EasyDI?",
+        "acceptedAnswer": { "@type": "Answer", "text": "EasyDI is the product name of the SkyWebFramework.DependencyInjection package. It registers services by convention or attributes such as [Scoped], [Transient], [Singleton] and [KeyedService], supports service modules and decorators, and finds captive or circular dependencies at startup." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does SkyWebFramework.Middleware support request deduplication?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. RequestDeduplicationMiddleware prevents duplicate POST, PUT and PATCH execution when a client retries with the same X-Request-ID. It also provides API key auth, sliding-window rate limiting, security headers, correlation IDs, exception mapping, compression, logging and payload validation." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is SkyWebFramework open source?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. The source code lives on GitHub under SkyDevLab, and the packages are published on nuget.org. Contributions, issues and pull requests are welcome." }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Structured data: Breadcrumb -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://skydevlab.github.io/SkyWebFramework.Website/" },
+      { "@type": "ListItem", "position": 2, "name": "Packages", "item": "https://skydevlab.github.io/SkyWebFramework.Website/#packages" },
+      { "@type": "ListItem", "position": 3, "name": "Quick Start", "item": "https://skydevlab.github.io/SkyWebFramework.Website/#quickstart" },
+      { "@type": "ListItem", "position": 4, "name": "FAQ", "item": "https://skydevlab.github.io/SkyWebFramework.Website/#faq" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="SkyWebFramework home">
+        <img src="assets/SkyWebFramework.png" alt="SkyWebFramework logo" width="40" height="40" />
+        <span>SkyWebFramework</span>
+      </a>
+      <nav aria-label="Primary">
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#quickstart">Quick Start</a></li>
+          <li><a href="#why">Why SkyWebFramework</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a class="btn btn-sm btn-primary" href="https://www.nuget.org/packages?q=SkyWebFramework" target="_blank" rel="noopener">NuGet ↗</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Open Source · MIT License · .NET 6–9</p>
+          <h1 id="hero-title">Build modern <span class="grad">.NET</span> apps faster with <span class="grad">SkyWebFramework</span></h1>
+          <p class="lead">
+            SkyWebFramework is a family of <strong>8 live NuGet libraries</strong> that remove everyday
+            boilerplate from ASP.NET Core and .NET projects — caching, configuration, dependency injection,
+            health monitoring, logging, middleware, the Result pattern and 130+ utilities. Install one package,
+            or the whole toolkit.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#packages">Explore the 8 packages</a>
+            <a class="btn btn-ghost btn-lg" href="#quickstart">See quick start</a>
+          </div>
+          <div class="install-strip" role="group" aria-label="Install the utilities package">
+            <code id="heroCmd">dotnet add package SkyWebFramework.Utilities</code>
+            <button class="copy-btn" data-copy="#heroCmd" aria-label="Copy install command">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"/></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>Live NuGet packages</dt><dd>8</dd></div>
+            <div><dt>Total NuGet downloads</dt><dd>12.8K+</dd></div>
+            <div><dt>Utility helpers</dt><dd>130+</dd></div>
+            <div><dt>License cost</dt><dd>$0</dd></div>
+          </dl>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orbit">
+            <div class="orbit-ring ring-1"></div>
+            <div class="orbit-ring ring-2"></div>
+            <div class="orbit-ring ring-3"></div>
+            <div class="hero-logo">
+              <img src="assets/SkyWebFramework.png" alt="" width="180" height="180" />
+            </div>
+            <span class="chip chip-1">EasyCache</span>
+            <span class="chip chip-2">EasyDI</span>
+            <span class="chip chip-3">EasyHealth</span>
+            <span class="chip chip-4">EasyResult</span>
+            <span class="chip chip-5">EasyConfig</span>
+            <span class="chip chip-6">Logging</span>
+            <span class="chip chip-7">Middleware</span>
+            <span class="chip chip-8">Utilities</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="container">
+        <p class="section-kicker">What is SkyWebFramework?</p>
+        <h2 id="overview-title" class="section-title">One ecosystem. Eight focused libraries.</h2>
+        <p class="section-lead answer-box">
+          <strong>In short:</strong> SkyWebFramework is a set of free, MIT-licensed NuGet packages for .NET.
+          Each package solves one common backend problem with a clean API, strong typing and sensible defaults.
+          You can add a single package, or combine them to build a complete ASP.NET Core service.
+        </p>
+        <div class="pillars">
+          <article class="pillar">
+            <div class="icon-badge indigo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M13 2 4.5 12.5H11L10 22l8.5-10.5H12L13 2Z"/></svg>
+            </div>
+            <h3>Cut the boilerplate</h3>
+            <p>One-line setup for caching, health checks, file logging, DI scanning and middleware pipelines. Less code to write and maintain.</p>
+          </article>
+          <article class="pillar">
+            <div class="icon-badge cyan" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4Zm-1 16-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8Z"/></svg>
+            </div>
+            <h3>Production ready</h3>
+            <p>Thread-safe writes, async non-blocking I/O, security headers, rate limiting, captive-dependency checks and built-in metrics.</p>
+          </article>
+          <article class="pillar">
+            <div class="icon-badge violet" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4Zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4Z"/></svg>
+            </div>
+            <h3>Consistent APIs</h3>
+            <p>Easy-prefixed classes and shared conventions across packages. Learn one, and the rest feel familiar.</p>
+          </article>
+          <article class="pillar">
+            <div class="icon-badge green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-2h2v2Zm2.07-7.75-.9.92C13.45 10.9 13 11.5 13 13h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26A1.99 1.99 0 0 0 12 7a2 2 0 0 0-2 2H8a4 4 0 1 1 8 0c0 .88-.36 1.68-.93 2.25Z"/></svg>
+            </div>
+            <h3>Open source, MIT</h3>
+            <p>Free for commercial and personal use. Source code and issue trackers live on GitHub under SkyDevLab.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACKAGES -->
+    <section class="section section-alt" id="packages" aria-labelledby="packages-title">
+      <div class="container">
+        <p class="section-kicker">The NuGet packages</p>
+        <h2 id="packages-title" class="section-title">All 8 SkyWebFramework packages, live on NuGet</h2>
+        <p class="section-lead">Every package below is published and installable today. Copy an install command or open the package on NuGet.</p>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter packages">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All packages</button>
+          <button class="filter-btn" data-filter="net6" role="tab" aria-selected="false">.NET 6+</button>
+          <button class="filter-btn" data-filter="net8" role="tab" aria-selected="false">.NET 8+</button>
+          <button class="filter-btn" data-filter="net9" role="tab" aria-selected="false">.NET 9</button>
+        </div>
+
+        <div class="package-grid" id="packageGrid">
+
+          <!-- Caching -->
+          <article class="pkg-card" data-tags="net6 net8">
+            <div class="pkg-head">
+              <div class="pkg-icon indigo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M13 3h-2v10h2V3Zm4.83 2.17-1.42 1.42A6.92 6.92 0 0 1 19 12a7 7 0 0 1-7 7A6.995 6.995 0 0 1 7.58 6.58L6.17 5.17A8.93 8.93 0 0 0 3 12a9 9 0 0 0 18 0c0-2.74-1.23-5.18-3.17-6.83Z"/></svg>
+              </div>
+              <div>
+                <h3>SkyWebFramework.Caching <span class="alias">EasyCache</span></h3>
+                <div class="pkg-meta">
+                  <span class="ver">v1.0.3</span><span class="dot">·</span><span>.NET 6.0 / 8.0</span><span class="dot">·</span><span>1,724 downloads</span>
+                </div>
+              </div>
+            </div>
+            <p class="pkg-desc">A high-performance caching library with one unified <code>IEasyCache</code> API for memory, distributed (Redis / SQL Server) and multi-level L1+L2 caches.</p>
+            <ul class="feature-list">
+              <li>Multi-level caching (L1 memory + L2 distributed) with automatic cache promotion</li>
+              <li>Scoped cache contexts for clean multi-tenant key partitioning</li>
+              <li>Automatic GZIP compression for distributed cache entries</li>
+              <li>Dual JSON serialization: System.Text.Json or Newtonsoft.Json</li>
+              <li>Built-in hit, miss and error metrics</li>
+              <li>Lock-free <code>GetOrSetAsync</code> cache-aside pattern</li>
+            </ul>
+            <div class="pkg-install">
+              <code>dotnet add package SkyWebFramework.Caching</code>
+              <button class="copy-btn icon-only" data-copy-text="dotnet add package SkyWebFramework.Caching" aria-label="Copy Caching install command"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"/></svg></button>
+            </div>
+            <div class="pkg-links">
+              <a href="https://www.nuget.org/packages/SkyWebFramework.Caching" target="_blank" rel="noopener">NuGet ↗</a>
+              <a href="https://github.com/SkyDevLab/SkyWebFramework.Cache" target="_blank" rel="noopener">GitHub ↗</a>
+              <a href="https://www.nuget.org/packages/SkyWebFramework.Caching#readme-body-tab" target="_blank" rel="noopener">Docs ↗</a>
+            </div>
+          </article>
+
+          <!-- Configuration -->
+          <article class="pkg-card" data-tags="net6 net8">
+            <div class="pkg-head">
+              <div class="pkg-icon cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58ZM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2Z"/></svg>
+              </div>
+              <div>
+                <h3>SkyWebFramework.Configuration <span class="alias">EasyConfig</span></h3>
+                <div class="pkg-meta">
+                  <span class="ver">v1.0.4</span><span class="dot">·</span><span>.NET 6.0 / 8.0</span><span class="dot">·</span><span>913 downloads</span>
+                </div>
+              </div>
+            </div>
+            <p class="pkg-desc">Type-safe configuration management with validation, change tracking, snapshots, history and persistent storage for .NET apps.</p>
+            <ul class="feature-list">
+              <li>Property-level change tracking with callbacks</li>
+              <li>Configuration snapshots for comparison and rollback</li>
+              <li>Persistent storage to JSON files or a database</li>
+              <li>Environment-specific section overrides</li>
+              <li>Automatic DataAnnotations and custom validation</li>
+              <li>Change history plus 20+ typed key-value helpers</li>
+            </ul>
+            <div class="pkg-install">
+              <code>dotnet add package SkyWebFramework.Configuration</code>
+              <button class="copy-btn icon-only" data-copy-text="dotnet add package SkyWebFramework.Configuration" aria-label="Copy Configuration install command"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"/></svg></button>
+            </div>
+            <div class="pkg-links">
+              <a href="https://www.nuget.org/packages/SkyWebFramework.Configuration" target="_blank" rel="noopener">NuGet ↗</a>
+              <a href="https://github.com/SkyDevLab/SkyWebFramework.Configuration" target="_blank" rel="noopener">GitHub ↗</a>
+              <a href="https://www.nuget.org/packages/SkyWebFramework.Configuration#readme-body-tab" target="_blank" rel="noopener">Docs ↗</a>
+            </div>
+          </article>
+
+          <!-- DependencyInjection -->
+          <article class="pkg-card" data-tags="net8 net9">
+            <div class="pkg-head">
+              <div class="pkg-icon violet" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M4 6h4v4H4V6Zm6 8h4v4h-4v-4Zm6-8h4v4h-4V6ZM8 8h2v2H8V8Zm6 0h2v2h-2V8ZM8 12h8v2H8v-2Zm-2 2h2v2H6v-2Zm10 0h2v2h-2v-2Z"/></svg>
+              </div>
+              <div>
+                <h3>SkyWebFramework.DependencyInjection <span class="alias">EasyDI</span></h3>
+                <div class="pkg-meta">
+                  <span class="ver">v1.0.3</span><span class="dot">·</span><span>.NET 8.0 / 9.0</span><span class="dot">·</span><span>2,247 downloads</span>
+                </div>
+              </div>
+            </div>
+            <p class="pkg-desc">An enterprise dependency injection engine that scans assemblies and registers services by convention or attributes, with strong startup diagnostics.</p>
+            <ul class="feature-list">
+              <li>Zero-boilerplate assembly scanning and convention matching</li>
+              <li>Attributes: <code>[Scoped]</code>, <code>[Transient]</code>, <code>[Singleton]</code>, <code>[RegisterAs]</code>, <code>[KeyedService]</code></li>
+              <li>Modular registration with <code>IEasyServiceModule</code> and profiles</li>
+              <li>Decorator and interceptor patterns</li>
+              <li>Captive dependency and circular reference detection</li>
+              <li>Lazy resolution (<code>Lazy&lt;T&gt;</code>) and JSON registration reports</li>
+            </ul>
+            <div class="pkg-install">
+              <code>dotnet add package SkyWebFramework.DependencyInjection</code>
+              <button class="copy-btn icon-only" data-copy-text="dotnet add package SkyWebFramework.DependencyInjection" aria-label="Copy DependencyInjection install command"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"/></svg></button>
+            </div>
+            <div class="pkg-links">
+              <a href="https://www.nuget.org/packages/SkyWebFramework.DependencyInjection" target="_blank" rel="noopener">NuGet ↗</a>
+              <a href="https://github.com/SkyDevLab/SkyWebFramework.DependencyInjection" target="_blank" rel="noopener">GitHub ↗</a>
+              <a href="https://www.nuget.org/packages/SkyWebFramework.DependencyInjection#readme-body-tab" target="_blank" rel="noopener">Docs ↗</a>
+            </div>
+          </article>
+
+          <!-- HealthCheck -->
+          <article class="pkg-card" data-tags="net8 net9">
+            <div class="pkg-head">
+              <div class="pkg-icon green" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2Z"/></svg>
+              </div>
+              <div>
+                <h3>SkyWebFramework.HealthCheck <span class="alias">EasyHealth</span></h3>
+                <div class="pkg-meta">
+                  <span class="ver">v1.0.4</span><span class="dot">·</span><span>.NET 8.0 / 9.0</span><span class="dot">·</span><span>1,835 downloads</span>
+                </div>
+              </div>
+            </div>
+            <p class="pkg-desc">Enterprise health monitoring for ASP.NET Core with a premium glassmorphism dashboard, probes, security and metrics history.</p>
+            <ul class="feature-list">
+              <li>SQL Server, PostgreSQL, Redis, EF Core, memory and disk checks</li>
+              <li>Readiness, liveness, startup and metrics endpoints</li>
+              <li>Interactive dashboard UI with live status and event log</li>
+              <li>Token or cookie authentication with brute-force lockout</li>
+              <li>Response caching and Redis connection pooling</li>
+              <li>Resource monitoring for RAM, disk and thread pool</li>
+            </ul>
+            <div class="pkg-install">
+              <code>dotnet add package SkyWebFramework.HealthCheck</code>
+              <button class="copy-btn icon-only" data-copy-text="dotnet add package SkyWebFramework.HealthCheck" aria-label="Copy HealthCheck install command"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"/></svg></button>
+            </div>
+            <div class="pkg-links">
+              <a href="https://www.nuget.org/packages/SkyWebFramework.HealthCheck" target="_blank" rel="noopener">NuGet ↗</a>
+              <a href="https://github.com/SkyDevLab/SkyWebFramework.HealthCheck" target="_blank" rel="noopener">GitHub ↗</a>
+              <a href="https://www.nuget.org/packages/SkyWebFramework.HealthCheck#readme-body-tab" target="_blank" rel="noopener">Docs ↗</a>
+            </div>
+          </article>
+
+          <!-- Logging -->
+          <article class="pkg-card" data-tags="net6 net8">
+            <div class="pkg-head">
+              <div class="pkg-icon amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 18H6V4h7v5h5v11Zm-5-7h6v2H9v-2Zm0-3h6v2H9v-2Z"/></svg>
+              </div>
+              <div>
+                <h3>SkyWebFramework.Logging</h3>
+                <div class="pkg-meta">
+                  <span class="ver">v1.1.1</span><span class="dot">·</span><span>.NET 6.0 / 7.0 / 8.0</span><span class="dot">·</span><span>2,095 downloads</span>
+                </div>
+              </div>
+            </div>
+            <p class="pkg-desc">A lightweight, high-performance file logger built on <code>ILogger</code> with async writes, smart filtering and space-saving compression.</p>
+            <ul class="feature-list">
+              <li>Channel-based background writes that never block requests</li>
+              <li>Per-namespace category filtering with wildcard patterns</li>
+              <li>Automatic daily or size-based log rotation</li>
+              <li>GZIP compression of old logs (about 85% smaller)</li>
+              <li>Configurable retention by days or file count</li>
+              <li>Structured text or JSON logs with almost zero dependencies</li>
+            </ul>
+            <div class="pkg-install">
+              <code>dotnet add package SkyWebFramework.Logging</code>
+              <button class="copy-btn icon-only" data-copy-text="dotnet add package SkyWebFramework.Logging" aria-label="Copy Logging install command"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"/></svg></button>
+            </div>
+            <div class="pkg-links">
+              <a href="https://www.nuget.org/packages/SkyWebFramework.Logging" target="_blank" rel="noopener">NuGet ↗</a>
+              <a href="https://github.com/SkyDevLab/SkyWebFramework.Logging" target="_blank" rel="noopener">GitHub ↗</a>
+              <a href="https://www.nuget.org/packages/SkyWebFramework.Logging#readme-body-tab" target="_blank" rel="noopener">Docs ↗</a>
+            </div>
+          </article>
+
+          <!-- Middleware -->
+          <article class="pkg-card" data-tags="net8 net9">
+            <div class="pkg-head">
+              <div class="pkg-icon pink" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M4 4h16v4H4V4Zm0 6h16v4H4v-4Zm0 6h16v4H4v-4Z"/></svg>
+              </div>
+              <div>
+                <h3>SkyWebFramework.Middleware</h3>
+                <div class="pkg-meta">
+                  <span class="ver">v1.0.3</span><span class="dot">·</span><span>.NET 8.0 / 9.0</span><span class="dot">·</span><span>1,593 downloads</span>
+                </div>
+              </div>
+            </div>
+            <p class="pkg-desc">A production middleware pack for ASP.NET Core with a fluent pipeline builder, path filtering and 11 pre-built middlewares.</p>
+            <ul class="feature-list">
+              <li>Request deduplication (idempotency) with <code>X-Request-ID</code></li>
+              <li>API key authentication and sliding-window rate limiting</li>
+              <li>Security headers, correlation IDs and exception mapping</li>
+              <li>Request/response logging with sensitive header redaction</li>
+              <li>Response compression, payload validation and Server-Timing</li>
+              <li>Fluent pipeline builder with path include and exclude rules</li>
+            </ul>
+            <div class="pkg-install">
+              <code>dotnet add package SkyWebFramework.Middleware</code>
+              <button class="copy-btn icon-only" data-copy-text="dotnet add package SkyWebFramework.Middleware" aria-label="Copy Middleware install command"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"/></svg></button>
+            </div>
+            <div class="pkg-links">
+              <a href="https://www.nuget.org/packages/SkyWebFramework.Middleware" target="_blank" rel="noopener">NuGet ↗</a>
+              <a href="https://github.com/SkyDevLab/SkyWebFramework.Middleware" target="_blank" rel="noopener">GitHub ↗</a>
+              <a href="https://www.nuget.org/packages/SkyWebFramework.Middleware#readme-body-tab" target="_blank" rel="noopener">Docs ↗</a>
+            </div>
+          </article>
+
+          <!-- Results -->
+          <article class="pkg-card" data-tags="net8">
+            <div class="pkg-head">
+              <div class="pkg-icon teal" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17Z"/></svg>
+              </div>
+              <div>
+                <h3>SkyWebFramework.Results <span class="alias">EasyResult</span></h3>
+                <div class="pkg-meta">
+                  <span class="ver">v1.0.4</span><span class="dot">·</span><span>.NET 8.0</span><span class="dot">·</span><span>843 downloads</span>
+                </div>
+              </div>
+            </div>
+            <p class="pkg-desc">An advanced Result pattern for ASP.NET Core that goes beyond success and failure, with 7 features for robust API design.</p>
+            <ul class="feature-list">
+              <li>Warning system: success with non-critical notes</li>
+              <li>Result composition and aggregation of multiple operations</li>
+              <li>Built-in performance and execution-time tracking</li>
+              <li>Smart retry with compensation and rollback logic</li>
+              <li>Fluent execution pipeline and business rule validation</li>
+              <li>Contextual metadata, pagination and <code>ToActionResult()</code></li>
+            </ul>
+            <div class="pkg-install">
+              <code>dotnet add package SkyWebFramework.Results</code>
+              <button class="copy-btn icon-only" data-copy-text="dotnet add package SkyWebFramework.Results" aria-label="Copy Results install command"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"/></svg></button>
+            </div>
+            <div class="pkg-links">
+              <a href="https://www.nuget.org/packages/SkyWebFramework.Results" target="_blank" rel="noopener">NuGet ↗</a>
+              <a href="https://github.com/SkyDevLab/SkyWebFramework.Results" target="_blank" rel="noopener">GitHub ↗</a>
+              <a href="https://www.nuget.org/packages/SkyWebFramework.Results#readme-body-tab" target="_blank" rel="noopener">Docs ↗</a>
+            </div>
+          </article>
+
+          <!-- Utilities -->
+          <article class="pkg-card" data-tags="net6 net8 net9">
+            <div class="pkg-head">
+              <div class="pkg-icon blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="m22.7 19-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4Z"/></svg>
+              </div>
+              <div>
+                <h3>SkyWebFramework.Utilities</h3>
+                <div class="pkg-meta">
+                  <span class="ver">v1.1.4</span><span class="dot">·</span><span>.NET 6.0 / 7.0 / 8.0 / 9.0</span><span class="dot">·</span><span>1,606 downloads</span>
+                </div>
+              </div>
+            </div>
+            <p class="pkg-desc">A zero-dependency helper library with 130+ extension methods and static helpers for everyday .NET development.</p>
+            <ul class="feature-list">
+              <li><code>EasyString</code>: Slugify, ToSnakeCase, StripHtml, MaskEmail, sanitize and more</li>
+              <li><code>EasyDate</code>: business days, quarters, Unix timestamps, relative time</li>
+              <li><code>EasySecurity</code>: PBKDF2 passwords, AES-256, SHA-512, HMAC, OTP</li>
+              <li><code>EasyCollection</code>, <code>EasyMath</code>, <code>EasyObject</code>, <code>EasyJson</code></li>
+              <li><code>EasyEnum</code>, <code>EasyAsync</code> retry and timeout, <code>EasyValidation</code></li>
+              <li>Zero external dependencies and full nullable annotations</li>
+            </ul>
+            <div class="pkg-install">
+              <code>dotnet add package SkyWebFramework.Utilities</code>
+              <button class="copy-btn icon-only" data-copy-text="dotnet add package SkyWebFramework.Utilities" aria-label="Copy Utilities install command"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"/></svg></button>
+            </div>
+            <div class="pkg-links">
+              <a href="https://www.nuget.org/packages/SkyWebFramework.Utilities" target="_blank" rel="noopener">NuGet ↗</a>
+              <a href="https://github.com/SkyDevLab/SkyWebFramework.Utility" target="_blank" rel="noopener">GitHub ↗</a>
+              <a href="https://www.nuget.org/packages/SkyWebFramework.Utilities#readme-body-tab" target="_blank" rel="noopener">Docs ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="all-install">
+          <h3>Install every package at once</h3>
+          <div class="install-strip wide">
+            <code id="allCmd">dotnet add package SkyWebFramework.Caching &amp;&amp; dotnet add package SkyWebFramework.Configuration &amp;&amp; dotnet add package SkyWebFramework.DependencyInjection &amp;&amp; dotnet add package SkyWebFramework.HealthCheck &amp;&amp; dotnet add package SkyWebFramework.Logging &amp;&amp; dotnet add package SkyWebFramework.Middleware &amp;&amp; dotnet add package SkyWebFramework.Results &amp;&amp; dotnet add package SkyWebFramework.Utilities</code>
+            <button class="copy-btn" data-copy="#allCmd" aria-label="Copy all install commands"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"/></svg><span>Copy</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK START -->
+    <section class="section" id="quickstart" aria-labelledby="quickstart-title">
+      <div class="container">
+        <p class="section-kicker">Quick start</p>
+        <h2 id="quickstart-title" class="section-title">From zero to production in a few lines</h2>
+        <p class="section-lead">Real code from the SkyWebFramework packages. Switch tabs to see each one in action.</p>
+
+        <div class="code-tabs">
+          <div class="tab-buttons" role="tablist" aria-label="Code examples">
+            <button class="tab-btn active" role="tab" aria-selected="true" data-tab="di">EasyDI</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="cache">EasyCache</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="health">EasyHealth</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="mw">Middleware</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="cfg">EasyConfig</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="log">Logging</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="result">EasyResult</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="util">Utilities</button>
+          </div>
+
+          <div class="tab-panel active" id="tab-di" role="tabpanel">
+            <div class="panel-info">
+              <h3>EasyDI — register your whole assembly in one line</h3>
+              <p>Decorate classes with <code>[Scoped]</code>, <code>[Singleton]</code>, <code>[Transient]</code> or <code>[KeyedService]</code>. EasyDI scans and registers them, then checks for captive dependencies at startup.</p>
+            </div>
+<pre><code><span class="kw">using</span> SkyWebFramework.DependencyInjection;
+
+<span class="cm">// One line registers every service in the assembly</span>
+builder.Services.<span class="fn">AddEasyServices</span>();
+builder.Services.<span class="fn">AddEasyServiceModules</span>(Assembly.<span class="fn">GetExecutingAssembly</span>());
+builder.Services.<span class="fn">DetectCaptiveDependencies</span>(throwOnError: <span class="kw">true</span>);
+builder.Services.<span class="fn">ValidateEasyServices</span>();
+
+[<span class="attr">Scoped</span>]
+<span class="kw">public class</span> OrderService : IOrderService
+{
+    <span class="kw">public void</span> <span class="fn">CreateOrder</span>() { <span class="cm">/* your logic */</span> }
+}
+
+[<span class="attr">KeyedService</span>(<span class="str">"email"</span>)]
+<span class="kw">public class</span> EmailNotifier : INotifier { }</code></pre>
+          </div>
+
+          <div class="tab-panel" id="tab-cache" role="tabpanel" hidden>
+            <div class="panel-info">
+              <h3>EasyCache — one API for memory, Redis and multi-level caching</h3>
+              <p>Use the cache-aside pattern with <code>GetOrSetAsync</code>. Scoped contexts keep multi-tenant keys separate, and metrics tell you your hit ratio.</p>
+            </div>
+<pre><code><span class="kw">using</span> SkyWebFramework.Caching;
+
+builder.Services.<span class="fn">AddMemoryCache</span>();
+builder.Services.<span class="fn">AddStackExchangeRedisCache</span>(o =&gt; o.Configuration = <span class="str">"localhost:6379"</span>);
+builder.Services.<span class="fn">AddEasyMultiLevelCache</span>(o =&gt;
+{
+    o.DefaultTtl = TimeSpan.<span class="fn">FromMinutes</span>(30);
+    o.EnableCompression = <span class="kw">true</span>;
+});
+
+<span class="kw">var</span> product = <span class="kw">await</span> cache.<span class="fn">GetOrSetAsync</span>(
+    <span class="str">$"product:{id}"</span>,
+    <span class="kw">async</span> () =&gt; <span class="kw">await</span> _db.Products.<span class="fn">FindAsync</span>(id));
+
+<span class="cm">// Tenant-isolated cache scope</span>
+<span class="kw">var</span> tenantCache = cache.<span class="fn">WithScope</span>(<span class="str">$"tenant:{tenantId}"</span>);</code></pre>
+          </div>
+
+          <div class="tab-panel" id="tab-health" role="tabpanel" hidden>
+            <div class="panel-info">
+              <h3>EasyHealth — health checks with a built-in dashboard</h3>
+              <p>Add database, cache, memory, disk and network probes. Then expose <code>/health</code>, <code>/ready</code>, <code>/live</code> and a secured dashboard at <code>/health-ui</code>.</p>
+            </div>
+<pre><code><span class="kw">using</span> SkyWebFramework.HealthChecks;
+
+builder.Services.<span class="fn">AddEasyHealthChecksWithSecurity</span>(
+    configureHealthChecks: health =&gt;
+    {
+        health
+            .<span class="fn">AddMemoryCheck</span>(<span class="str">"System Memory"</span>, tags: <span class="kw">new</span>[] { <span class="str">"live"</span> })
+            .<span class="fn">AddDiskSpaceCheck</span>(<span class="str">"Drive (C:)"</span>, drivePath: <span class="str">@"C:\"</span>)
+            .<span class="fn">AddThreadPoolCheck</span>(<span class="str">"Thread Pool"</span>, tags: <span class="kw">new</span>[] { <span class="str">"live"</span> })
+            .<span class="fn">AddMemoryCache</span>(<span class="str">"Memory Cache"</span>, tags: <span class="kw">new</span>[] { <span class="str">"cache"</span> });
+    },
+    configureSecurity: security =&gt;
+    {
+        security.EnableSecurity = <span class="kw">true</span>;
+        security.Username = <span class="str">"admin"</span>;
+        security.Password = <span class="str">"change-me"</span>;
+    });
+
+app.<span class="fn">UseEasyHealthChecks</span>(o =&gt;
+{
+    o.HealthPath = <span class="str">"/health"</span>;
+    o.ReadinessPath = <span class="str">"/ready"</span>;
+    o.LivenessPath = <span class="str">"/live"</span>;
+    o.UIPath = <span class="str">"/health-ui"</span>;
+    o.EnableUIEndpoint = <span class="kw">true</span>;
+});</code></pre>
+          </div>
+
+          <div class="tab-panel" id="tab-mw" role="tabpanel" hidden>
+            <div class="panel-info">
+              <h3>Middleware — a fluent, production-ready pipeline</h3>
+              <p>Chain error handling, security headers, correlation IDs, rate limiting and request deduplication in one readable block.</p>
+            </div>
+<pre><code><span class="kw">using</span> SkyWebFramework.Middleware.Core;
+<span class="kw">using</span> SkyWebFramework.Middleware.PreBuilt;
+
+app.<span class="fn">CreateEasyPipeline</span>()
+   .<span class="fn">AddErrorHandling</span>(o =&gt; o.ShowExceptionDetails = app.Environment.<span class="fn">IsDevelopment</span>())
+   .<span class="fn">AddSecurityHeaders</span>()
+   .<span class="fn">AddCorrelationId</span>()
+   .<span class="fn">AddRequestDeduplication</span>(o =&gt;
+   {
+       o.HeaderName = <span class="str">"X-Request-ID"</span>;
+       o.DeduplicationWindow = TimeSpan.<span class="fn">FromSeconds</span>(10);
+   })
+   .<span class="fn">Build</span>();
+
+app.<span class="fn">UseEasyMiddleware</span>&lt;RateLimitingMiddleware, RateLimitingOptions&gt;(o =&gt;
+{
+    o.RequestsPerMinute = 60;
+});</code></pre>
+          </div>
+
+          <div class="tab-panel" id="tab-cfg" role="tabpanel" hidden>
+            <div class="panel-info">
+              <h3>EasyConfig — validated, auditable configuration</h3>
+              <p>Bind strongly typed settings with DataAnnotations, then track changes, keep history and persist snapshots to disk or a database.</p>
+            </div>
+<pre><code><span class="kw">using</span> SkyWebFramework.Configuration;
+
+<span class="kw">public class</span> AppSettings
+{
+    [<span class="attr">Required</span>] <span class="kw">public string</span> ApplicationName { <span class="kw">get</span>; <span class="kw">set</span>; }
+    [<span class="attr">Range</span>(1, 100)] <span class="kw">public int</span> MaxConnections { <span class="kw">get</span>; <span class="kw">set</span>; }
+    [<span class="attr">EmailAddress</span>] <span class="kw">public string</span> AdminEmail { <span class="kw">get</span>; <span class="kw">set</span>; }
+}
+
+builder.Services.<span class="fn">AddPersistentConfig</span>&lt;AppSettings&gt;(
+    builder.Configuration,
+    o =&gt;
+    {
+        o.Validate = <span class="kw">true</span>;
+        o.ReloadOnChange = <span class="kw">true</span>;
+        o.EnableChangeTracking = <span class="kw">true</span>;
+        o.EnablePersistence = <span class="kw">true</span>;
+        o.EnvironmentSuffix = builder.Environment.EnvironmentName;
+    });
+
+<span class="kw">var</span> apiKey = builder.Configuration.<span class="fn">GetRequiredValue</span>&lt;<span class="kw">string</span>&gt;(<span class="str">"ApiKey"</span>);</code></pre>
+          </div>
+
+          <div class="tab-panel" id="tab-log" role="tabpanel" hidden>
+            <div class="panel-info">
+              <h3>Logging — fast, rotating, compressed file logs</h3>
+              <p>Plug in the file logger with one line. Old files are compressed in the background, and category filters keep framework noise low.</p>
+            </div>
+<pre><code><span class="kw">using</span> SkyWebFramework.Logging;
+
+builder.Logging.<span class="fn">AddEasyFileLogging</span>(options =&gt;
+{
+    options.Path = <span class="str">"logs/webapi.log"</span>;
+    options.MinLevel = LogLevel.Warning;
+    options.MaxFileSizeBytes = 10 * 1024 * 1024;
+    options.KeepFiles = 10;
+    options.CompressOldLogs = <span class="kw">true</span>;
+
+    <span class="cm">// Per-namespace log levels</span>
+    options.CategoryLevels[<span class="str">"MyApp.Services"</span>] = LogLevel.Debug;
+    options.CategoryLevels[<span class="str">"Microsoft.AspNetCore"</span>] = LogLevel.Error;
+});</code></pre>
+          </div>
+
+          <div class="tab-panel" id="tab-result" role="tabpanel" hidden>
+            <div class="panel-info">
+              <h3>EasyResult — results with warnings, retries and pipelines</h3>
+              <p>Return clear success or error responses. Convert a result straight to an ASP.NET Core action result with consistent JSON.</p>
+            </div>
+<pre><code><span class="kw">using</span> SkyWebFramework.Results;
+
+<span class="kw">public</span> IActionResult <span class="fn">GetEmployee</span>(<span class="kw">int</span> id)
+{
+    <span class="kw">var</span> employee = _repository.<span class="fn">GetById</span>(id);
+
+    <span class="kw">if</span> (employee == <span class="kw">null</span>)
+        <span class="kw">return</span> EasyResult&lt;Employee&gt;.<span class="fn">NotFound</span>(<span class="str">$"Employee {id} not found"</span>)
+            .<span class="fn">ToActionResult</span>();
+
+    <span class="kw">return</span> EasyResult&lt;Employee&gt;.<span class="fn">Ok</span>(employee, <span class="str">"User retrieved"</span>)
+        .<span class="fn">ToActionResult</span>();
+}
+
+<span class="cm">// Compose, map and bind results</span>
+<span class="kw">var</span> name = result.<span class="fn">Map</span>(u =&gt; u.Name);</code></pre>
+          </div>
+
+          <div class="tab-panel" id="tab-util" role="tabpanel" hidden>
+            <div class="panel-info">
+              <h3>Utilities — 130+ helpers, zero dependencies</h3>
+              <p>Strings, dates, security, collections, math, JSON, enums, async retry and validation in one lightweight package.</p>
+            </div>
+<pre><code><span class="kw">using</span> SkyWebFramework.Utility;
+
+<span class="kw">var</span> slug      = <span class="str">"Hello World! 123"</span>.<span class="fn">Slugify</span>();          <span class="cm">// "hello-world-123"</span>
+<span class="kw">var</span> snake     = <span class="str">"UserFirstName"</span>.<span class="fn">ToSnakeCase</span>();         <span class="cm">// "user_first_name"</span>
+<span class="kw">var</span> due       = DateTime.Today.<span class="fn">AddBusinessDays</span>(<span class="num">3</span>);    <span class="cm">// skips weekends</span>
+<span class="kw">var</span> hash      = EasySecurity.<span class="fn">HashPassword</span>(<span class="str">"S3cur3P@ss!"</span>); <span class="cm">// PBKDF2-SHA256</span>
+<span class="kw">var</span> cloned    = order.<span class="fn">DeepClone</span>();
+<span class="kw">var</span> json      = order.<span class="fn">ToJson</span>(indented: <span class="kw">true</span>);
+<span class="kw">var</span> isCardOk  = EasyValidation.<span class="fn">IsValidCreditCard</span>(<span class="str">"4532 0151 1283 0366"</span>);</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section class="section section-alt" id="why" aria-labelledby="why-title">
+      <div class="container">
+        <p class="section-kicker">Why developers choose SkyWebFramework</p>
+        <h2 id="why-title" class="section-title">The features you normally write yourself, already done</h2>
+        <div class="why-grid">
+          <div class="fact-card"><span class="fact-num">8</span><h3>Live packages</h3><p>Every library on this page is published on nuget.org and ready to install.</p></div>
+          <div class="fact-card"><span class="fact-num">130+</span><h3>Helper methods</h3><p>One utilities package replaces scattered helper files across every project.</p></div>
+          <div class="fact-card"><span class="fact-num">11</span><h3>Middlewares</h3><p>Deduplication, rate limiting, API keys, security headers and more in one pack.</p></div>
+          <div class="fact-card"><span class="fact-num">0</span><h3>External deps in Utilities</h3><p>Lightweight by design. No hidden dependency chains in your solution.</p></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption>What each SkyWebFramework package gives you</caption>
+            <thead>
+              <tr><th scope="col">Package</th><th scope="col">Best for</th><th scope="col">Signature feature</th><th scope="col">.NET</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Caching</td><td>Fast reads at scale</td><td>Multi-level L1/L2 cache with promotion</td><td>6, 8</td></tr>
+              <tr><td>Configuration</td><td>Auditable app settings</td><td>Change tracking and snapshots</td><td>6, 8</td></tr>
+              <tr><td>DependencyInjection</td><td>Clean service wiring</td><td>Assembly scanning and diagnostics</td><td>8, 9</td></tr>
+              <tr><td>HealthCheck</td><td>Monitoring and probes</td><td>Built-in glassmorphism dashboard</td><td>8, 9</td></tr>
+              <tr><td>Logging</td><td>Disk-based production logs</td><td>Async writes with GZIP rotation</td><td>6, 7, 8</td></tr>
+              <tr><td>Middleware</td><td>API harden­ing</td><td>Request deduplication (idempotency)</td><td>8, 9</td></tr>
+              <tr><td>Results</td><td>Consistent API responses</td><td>Warnings and retry with compensation</td><td>8</td></tr>
+              <tr><td>Utilities</td><td>Everyday helpers</td><td>130+ methods, zero dependencies</td><td>6, 7, 8, 9</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container narrow">
+        <p class="section-kicker">FAQ</p>
+        <h2 id="faq-title" class="section-title">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>What is SkyWebFramework?</summary>
+            <p>SkyWebFramework is a collection of 8 open-source, MIT-licensed NuGet libraries for .NET developers. The packages cover caching (EasyCache), configuration (EasyConfig), dependency injection (EasyDI), health checks (EasyHealth), results (EasyResult), file logging, ASP.NET Core middleware and 130+ utilities. Each package works on its own or together.</p>
+          </details>
+          <details>
+            <summary>Is SkyWebFramework free to use?</summary>
+            <p>Yes. Every SkyWebFramework package is free and released under the MIT License. You can use it in personal, commercial and open-source projects.</p>
+          </details>
+          <details>
+            <summary>Which .NET versions does SkyWebFramework support?</summary>
+            <p>Support depends on the package. Utilities supports .NET 6, 7, 8 and 9. Caching and Configuration support .NET 6 and 8. Logging supports .NET 6, 7 and 8. DependencyInjection, HealthCheck and Middleware support .NET 8 and 9. Results targets .NET 8.</p>
+          </details>
+          <details>
+            <summary>How do I install a SkyWebFramework package?</summary>
+            <p>Run <code>dotnet add package</code> followed by the package ID, for example <code>dotnet add package SkyWebFramework.Caching</code>. You can also use <code>Install-Package</code> in the Visual Studio Package Manager Console or search SkyWebFramework on nuget.org.</p>
+          </details>
+          <details>
+            <summary>What is EasyCache?</summary>
+            <p>EasyCache is the product name of the SkyWebFramework.Caching package. It gives one <code>IEasyCache</code> interface for memory, distributed and multi-level L1/L2 caching, with scoped key partitions, GZIP compression, hit and miss metrics, and an atomic <code>GetOrSet</code> pattern.</p>
+          </details>
+          <details>
+            <summary>What is EasyDI?</summary>
+            <p>EasyDI is the product name of the SkyWebFramework.DependencyInjection package. It registers services by convention or attributes such as <code>[Scoped]</code>, <code>[Transient]</code>, <code>[Singleton]</code> and <code>[KeyedService]</code>, supports service modules and decorators, and finds captive or circular dependencies at startup.</p>
+          </details>
+          <details>
+            <summary>Does SkyWebFramework.Middleware support request deduplication?</summary>
+            <p>Yes. <code>RequestDeduplicationMiddleware</code> prevents duplicate POST, PUT and PATCH execution when a client retries with the same <code>X-Request-ID</code>. It also provides API key auth, sliding-window rate limiting, security headers, correlation IDs, exception mapping, compression, logging and payload validation.</p>
+          </details>
+          <details>
+            <summary>Is SkyWebFramework open source?</summary>
+            <p>Yes. The source code lives on <a href="https://github.com/SkyDevLab" target="_blank" rel="noopener">GitHub under SkyDevLab</a>, and the packages are published on <a href="https://www.nuget.org/packages?q=SkyWebFramework" target="_blank" rel="noopener">nuget.org</a>. Contributions, issues and pull requests are welcome.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="container cta-inner">
+        <h2 id="cta-title">Start building with SkyWebFramework today</h2>
+        <p>Free forever under the MIT License. Pick a package and ship your next feature faster.</p>
+        <div class="hero-actions center">
+          <a class="btn btn-primary btn-lg" href="https://www.nuget.org/packages?q=SkyWebFramework" target="_blank" rel="noopener">Browse on NuGet ↗</a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/SkyDevLab" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="#top">
+          <img src="assets/SkyWebFramework.png" alt="SkyWebFramework logo" width="36" height="36" />
+          <span>SkyWebFramework</span>
+        </a>
+        <p class="footer-note">Open-source .NET libraries by <a href="https://github.com/SkyDevLab" target="_blank" rel="noopener">Surya Pratap Singh (SkyDevLab)</a>. MIT License.</p>
+      </div>
+      <div>
+        <h3>Packages</h3>
+        <ul>
+          <li><a href="https://www.nuget.org/packages/SkyWebFramework.Caching" target="_blank" rel="noopener">SkyWebFramework.Caching</a></li>
+          <li><a href="https://www.nuget.org/packages/SkyWebFramework.Configuration" target="_blank" rel="noopener">SkyWebFramework.Configuration</a></li>
+          <li><a href="https://www.nuget.org/packages/SkyWebFramework.DependencyInjection" target="_blank" rel="noopener">SkyWebFramework.DependencyInjection</a></li>
+          <li><a href="https://www.nuget.org/packages/SkyWebFramework.HealthCheck" target="_blank" rel="noopener">SkyWebFramework.HealthCheck</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>&nbsp;</h3>
+        <ul>
+          <li><a href="https://www.nuget.org/packages/SkyWebFramework.Logging" target="_blank" rel="noopener">SkyWebFramework.Logging</a></li>
+          <li><a href="https://www.nuget.org/packages/SkyWebFramework.Middleware" target="_blank" rel="noopener">SkyWebFramework.Middleware</a></li>
+          <li><a href="https://www.nuget.org/packages/SkyWebFramework.Results" target="_blank" rel="noopener">SkyWebFramework.Results</a></li>
+          <li><a href="https://www.nuget.org/packages/SkyWebFramework.Utilities" target="_blank" rel="noopener">SkyWebFramework.Utilities</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Project</h3>
+        <ul>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#quickstart">Quick Start</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="https://github.com/SkyDevLab" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="llms.txt">llms.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 SkyWebFramework · Surya Pratap Singh. All packages are MIT licensed.</p>
+    </div>
+  </footer>
+
+  <script src="assets/script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+# SkyWebFramework
+
+> SkyWebFramework is a family of 8 open-source, MIT-licensed NuGet libraries for .NET (versions 6 through 9). The packages remove everyday boilerplate from ASP.NET Core and .NET projects: caching, configuration, dependency injection, health monitoring, file logging, middleware, the Result pattern and 130+ utilities. Each package works on its own or together.
+
+## Key facts
+
+- Website: https://skydevlab.github.io/SkyWebFramework.Website/
+- Author: Surya Pratap Singh (SkyDevLab)
+- GitHub: https://github.com/SkyDevLab
+- NuGet: https://www.nuget.org/packages?q=SkyWebFramework
+- License: MIT (free for personal and commercial use)
+- Number of live NuGet packages: 8
+- Total NuGet downloads: 12,800+ (as of December 2026)
+- Supported .NET versions: .NET 6, 7, 8 and 9 (per package)
+
+## What is SkyWebFramework?
+
+SkyWebFramework is a set of focused .NET libraries published on nuget.org. Instead of installing one large framework, you install only the packages you need. All packages use consistent "Easy" naming: EasyCache, EasyConfig, EasyDI, EasyHealth and EasyResult, plus Logging, Middleware and Utilities.
+
+## Packages
+
+### SkyWebFramework.Caching (EasyCache) — v1.0.3
+
+- NuGet: https://www.nuget.org/packages/SkyWebFramework.Caching
+- GitHub: https://github.com/SkyDevLab/SkyWebFramework.Cache
+- Targets: .NET 6.0, .NET 8.0
+- Install: `dotnet add package SkyWebFramework.Caching`
+- Summary: High-performance caching with one unified `IEasyCache` interface for memory, distributed (Redis / SQL Server) and multi-level L1+L2 caching.
+- Features: multi-level caching with cache promotion, scoped cache contexts, GZIP compression, System.Text.Json or Newtonsoft.Json serialization, hit/miss/error metrics, lock-free GetOrSet, bulk operations, pattern key search, named cache manager.
+
+### SkyWebFramework.Configuration (EasyConfig) — v1.0.4
+
+- NuGet: https://www.nuget.org/packages/SkyWebFramework.Configuration
+- GitHub: https://github.com/SkyDevLab/SkyWebFramework.Configuration
+- Targets: .NET 6.0, .NET 8.0
+- Install: `dotnet add package SkyWebFramework.Configuration`
+- Summary: Type-safe configuration management with DataAnnotations validation, property-level change tracking, snapshots, change history, environment overrides and persistence to JSON file or database.
+- Features: 20+ typed key-value helpers, reload on change, custom validators, change callbacks, rollback snapshots, audit trail.
+
+### SkyWebFramework.DependencyInjection (EasyDI) — v1.0.3
+
+- NuGet: https://www.nuget.org/packages/SkyWebFramework.DependencyInjection
+- GitHub: https://github.com/SkyDevLab/SkyWebFramework.DependencyInjection
+- Targets: .NET 8.0, .NET 9.0
+- Install: `dotnet add package SkyWebFramework.DependencyInjection`
+- Summary: Convention and attribute-driven dependency injection with automatic assembly scanning.
+- Features: `[Scoped]`, `[Transient]`, `[Singleton]`, `[RegisterAs]`, `[KeyedService]` attributes, service modules (IEasyServiceModule), decorators and interceptors, Lazy<T> resolution, captive dependency and circular reference detection, JSON registration reports, duplicate registration policies.
+
+### SkyWebFramework.HealthCheck (EasyHealth) — v1.0.4
+
+- NuGet: https://www.nuget.org/packages/SkyWebFramework.HealthCheck
+- GitHub: https://github.com/SkyDevLab/SkyWebFramework.HealthCheck
+- Targets: .NET 8.0, .NET 9.0
+- Install: `dotnet add package SkyWebFramework.HealthCheck`
+- Summary: ASP.NET Core health monitoring with a glassmorphism dashboard UI.
+- Features: SQL Server, PostgreSQL, Redis and EF Core checks; memory, disk, thread pool and uptime resource monitors; readiness, liveness, startup and metrics endpoints; dashboard at `/health-ui`; token and cookie authentication with brute-force lockout; response caching; Redis connection pooling; external HTTP and network ping checks.
+
+### SkyWebFramework.Logging — v1.1.1
+
+- NuGet: https://www.nuget.org/packages/SkyWebFramework.Logging
+- GitHub: https://github.com/SkyDevLab/SkyWebFramework.Logging
+- Targets: .NET 6.0, .NET 7.0, .NET 8.0
+- Install: `dotnet add package SkyWebFramework.Logging`
+- Summary: Lightweight, high-performance async file logger built on Microsoft.Extensions.Logging.ILogger.
+- Features: channel-based background writes, per-namespace category filtering, daily or size-based rotation, GZIP compression of old logs (about 85% smaller), retention by days or file count, text or JSON format, structured logging.
+
+### SkyWebFramework.Middleware — v1.0.3
+
+- NuGet: https://www.nuget.org/packages/SkyWebFramework.Middleware
+- GitHub: https://github.com/SkyDevLab/SkyWebFramework.Middleware
+- Targets: .NET 8.0, .NET 9.0
+- Install: `dotnet add package SkyWebFramework.Middleware`
+- Summary: ASP.NET Core middleware pack with a fluent pipeline builder and 11 pre-built middlewares.
+- Features: request deduplication (idempotency) using X-Request-ID, API key authentication, sliding-window rate limiting, security headers, global exception mapping, correlation IDs, performance and Server-Timing, response compression, request/response logging with header redaction, payload validation, path include/exclude filtering.
+
+### SkyWebFramework.Results (EasyResult) — v1.0.4
+
+- NuGet: https://www.nuget.org/packages/SkyWebFramework.Results
+- GitHub: https://github.com/SkyDevLab/SkyWebFramework.Results
+- Targets: .NET 8.0
+- Install: `dotnet add package SkyWebFramework.Results`
+- Summary: Advanced Result pattern for ASP.NET Core with 7 unique features.
+- Features: warning system, result composition, performance tracking, smart retry with compensation, execution pipeline, business rule validation, contextual metadata, pagination, `ToActionResult()`.
+
+### SkyWebFramework.Utilities — v1.1.4
+
+- NuGet: https://www.nuget.org/packages/SkyWebFramework.Utilities
+- GitHub: https://github.com/SkyDevLab/SkyWebFramework.Utility
+- Targets: .NET 6.0, .NET 7.0, .NET 8.0, .NET 9.0
+- Install: `dotnet add package SkyWebFramework.Utilities`
+- Summary: Zero-dependency utility library with 130+ extension methods and static helpers.
+- Features: EasyString, EasyDate, EasySecurity (PBKDF2, AES-256, SHA-512, HMAC, OTP), EasyCollection, EasyMath, EasyObject, EasyJson, EasyEnum, EasyAsync (retry, timeout), EasyValidation.
+
+## FAQ
+
+### What is SkyWebFramework?
+SkyWebFramework is a collection of 8 open-source, MIT-licensed NuGet libraries for .NET. They cover caching, configuration, dependency injection, health checks, logging, middleware, results and utilities.
+
+### Is SkyWebFramework free?
+Yes. Every package is MIT licensed and free for personal and commercial use.
+
+### Which .NET versions are supported?
+Utilities: .NET 6, 7, 8, 9. Caching and Configuration: .NET 6 and 8. Logging: .NET 6, 7 and 8. DependencyInjection, HealthCheck and Middleware: .NET 8 and 9. Results: .NET 8.
+
+### How do I install?
+Run `dotnet add package <PackageId>` in your project folder, or search SkyWebFramework on nuget.org.
+
+## Links
+
+- [Website](https://skydevlab.github.io/SkyWebFramework.Website/)
+- [Packages on NuGet](https://www.nuget.org/packages?q=SkyWebFramework)
+- [GitHub organization](https://github.com/SkyDevLab)
+- [Sitemap](https://skydevlab.github.io/SkyWebFramework.Website/sitemap.xml)
